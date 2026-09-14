@@ -30,4 +30,4 @@ dl_ver() {
     dl $ver windows amd64
 }
 
-dl_ver ${1:-v0.32.0}
+dl_ver ${1:-v0.33.0}
