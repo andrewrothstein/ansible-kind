@@ -1,0 +1,4 @@
+---
+# the shared lint job installs ansible-core only
+mock_modules:
+  - ansible.posix.sysctl
