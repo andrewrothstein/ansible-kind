@@ -9,7 +9,7 @@
       skip: true
       paths:
         - '{{ role_path }}/vars'
-- name: Downloading {{ kind_url }} to {{ kind_exe }}
+- name: Downloading kind to {{ kind_exe }}
   become: true
   become_user: root
   ansible.builtin.get_url:
@@ -17,13 +17,22 @@
     dest: '{{ kind_exe }}'
     checksum: '{{ kind_checksum }}'
     mode: '755'
-- name: Linking {{ kind_link }} to {{ kind_exe }}
+- name: Linking kind at {{ kind_link }}
   become: true
   become_user: root
   ansible.builtin.file:
     src: '{{ kind_exe }}'
     dest: '{{ kind_link }}'
     state: link
+- name: Installing the sysctl executable
+  when:
+    - kind_config is defined
+    - kind_config.sysctl is defined
+  become: true
+  become_user: root
+  ansible.builtin.package:
+    name: '{{ kind_sysctl_pkgs }}'
+    state: present
 - name: Sysctl adjustments for kind
   when:
     - kind_config is defined
