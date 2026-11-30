@@ -13,6 +13,9 @@ kind_arch_map:
   s390x: s390x
 
 kind_install_dir: /usr/local/bin
+# package providing the sysctl executable, installed only when kind_config.sysctl is set
+kind_sysctl_pkgs:
+  - procps
 
 # kind_config:
 #   sysctl:

@@ -24,6 +24,15 @@
     src: '{{ kind_exe }}'
     dest: '{{ kind_link }}'
     state: link
+- name: Installing the sysctl executable
+  when:
+    - kind_config is defined
+    - kind_config.sysctl is defined
+  become: true
+  become_user: root
+  ansible.builtin.package:
+    name: '{{ kind_sysctl_pkgs }}'
+    state: present
 - name: Sysctl adjustments for kind
   when:
     - kind_config is defined
