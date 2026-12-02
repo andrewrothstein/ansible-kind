@@ -7,7 +7,7 @@ Installs [kind](https://kind.sigs.k8s.io/).
 Requirements
 ------------
 
-See [meta/main.yml](meta/main.yml)
+See [meta/main.yml](meta/main.yml). If you configure `kind_config.sysctl`, install the `ansible.posix` collection on the controller.
 
 Role Variables
 --------------
